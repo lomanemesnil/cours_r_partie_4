@@ -24,3 +24,19 @@ df_velo_info <- data_raw$results |>
 nrow(df_velo_info)
 ```
 
+# Q2
+
+```{r}
+url_jdd <- "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_comptages-velo-nantes-metropole/records?limit=100&refine=jour%3A%222025%2F05%22&refine=boucle_num%3A%22880%22&refine=boucle_num%3A%22881%22"
+
+req <- request(url_jdd)
+
+resp <- req_perform(req)
+data_raw <- resp_body_json(resp)
+
+df_velo_sample <- data_raw$results |>
+  bind_rows()
+
+nrow(df_velo_sample)
+```
+
