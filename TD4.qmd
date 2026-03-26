@@ -4,3 +4,23 @@ format: html
 editor: visual
 ---
 
+# Q1
+
+```{r}
+library(httr2)
+library(jsonlite)
+library(dplyr)
+
+url_complet <- "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_comptages-velo-nantes-metropole-boucles-comptage/records?limit=76"
+
+req <- request(url_complet)
+
+resp <- req_perform(req)
+data_raw <- resp_body_json(resp)
+
+df_velo_info <- data_raw$results |>
+  bind_rows()
+
+nrow(df_velo_info)
+```
+
